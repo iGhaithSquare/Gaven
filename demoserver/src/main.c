@@ -24,6 +24,7 @@ int example_on_networking_recieve(networking_recieve* E){
         "</head>"
         "<body>"
         "<h1>Hello World</h1>"
+        "<h2>Meshe</h2>"
         "<p>Your server is working.</p>"
         "</body>"
         "</html>";

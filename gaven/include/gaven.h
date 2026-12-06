@@ -7,14 +7,18 @@
 #include <stdint.h>
 
 #ifndef GAVEN_API
-#ifdef _WIN32
-    #ifdef GAVEN_BUILD_DLL
-        #define GAVEN_API __declspec(dllexport)
-    #else
-        #define GAVEN_API __declspec(dllimport)
-    #endif
+#ifdef GAVEN_STATIC
+    #define GAVEN_API 
 #else
-    #define GAVEN_API __attribute__((visibility("default")))
+    #ifdef _WIN32
+        #ifdef GAVEN_BUILD_DLL
+            #define GAVEN_API __declspec(dllexport)
+        #else
+            #define GAVEN_API __declspec(dllimport)
+        #endif
+    #else
+        #define GAVEN_API __attribute__((visibility("default")))
+    #endif
 #endif
 #endif
 typedef enum{
